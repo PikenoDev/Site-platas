@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planta&Vida - Loja de Plantas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --verde-primario: #2e8b57;
+      --verde-secundario: #3cb371;
+      --marrom-claro: #d2b48c;
+      --branco: #f8f9fa;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+    }
+    
+    .navbar {
+      background-color: var(--verde-primario) !important;
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: white !important;
+    }
+    
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+      filter: brightness(0.8);
+    }
+    
+    .carousel-caption {
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+      bottom: 50px;
+    }
+    
+    .card {
+      transition: all 0.3s ease;
+      border: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .btn-primary {
+      background-color: var(--verde-primario);
+      border-color: var(--verde-primario);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--verde-secundario);
+      border-color: var(--verde-secundario);
+    }
+    
+    .carrinho-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      border-radius: 15px;
+    }
+    
+    .table td, .table th {
+      vertical-align: middle;
+    }
+    
+    footer {
+      background-color: var(--verde-primario);
+      color: white;
+      padding: 30px 0;
+      margin-top: 50px;
+    }
+    
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 300px;
+      }
+      
+      .card-img-top {
+        height: 150px;
+      }
+    }
+        body.dark-mode {
+      background-color: #1a1a1a; /* Fundo preto */
+      color: #f8f9fa; /* Letras brancas */
+    }
+
+    .navbar.dark-mode {
+      background-color: #000000 !important; /* Navbar preta */
+    }
+
+    .navbar-brand.dark-mode,
+    .nav-link.dark-mode {
+      color: #f8f9fa !important; /* Texto da navbar branco */
+    }
+
+    .card.dark-mode {
+      background-color: #333333; /* Fundo do card mais escuro */
+      color: #f8f9fa; /* Texto do card branco */
+      box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1); /* Sombra clara para o card */
+    }
+
+    .modal-content.dark-mode {
+      background-color: #333333;
+      color: #f8f9fa;
+    }
+
+    .table.dark-mode {
+      color: #f8f9fa;
+    }
+
+    .table.dark-mode thead {
+      color: #f8f9fa;
+    }
+
+    .alert-info.dark-mode {
+      background-color: #444444;
+      border-color: #555555;
+      color: #f8f9fa;
+    }
+
+    footer.dark-mode {
+      background-color: #000000;
+      color: #f8f9fa;
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="plantas.html">Planta&Vida</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="inicio.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="produtos.html">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contato.html">Contato</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#carrinhoModal">
+              <i class="fas fa-shopping-cart"></i> Carrinho
+            </a>
+                <div class="form-check form-switch ms-auto me-3">
+      <input class="form-check-input" type="checkbox" id="darkModeToggle">
+      <label class="form-check-label text-white" for="darkModeToggle">Modo Escuro</label>
+    </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carrinho Modal -->
+  <div class="modal fade" id="carrinhoModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info mb-3">
+            <h6 class="mb-0">Resumo da Compra</h6>
+            <div class="d-flex justify-content-between">
+              <span id="carrinhoQuantidade">0 itens</span>
+              <span id="carrinhoValorTotal">Total: R$ 0,00</span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Preço Unitário</th>
+                  <th>Quantidade</th>
+                  <th>Subtotal</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="carrinhoItens">
+                <!-- Itens do carrinho serão inseridos aqui via JavaScript -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end"><strong>Total Geral:</strong></td>
+                  <td id="carrinhoTotal" class="fw-bold fs-5 text-success">R$ 0,00</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar Comprando</button>
+          <button type="button" class="btn btn-success" id="finalizarCompra">Finalizar Compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão flutuante do carrinho -->
+  <button type="button" class="btn btn-primary btn-lg rounded-circle carrinho-btn" data-bs-toggle="modal" data-bs-target="#carrinhoModal">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="carrinhoBadge">0</span>
+  </button>
+
+  <!-- Contato -->
+  <section id="contato" class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <h2>Entre em Contato</h2>
+          <p>Dúvidas sobre nossas plantas? Quer um jardim personalizado? Fale conosco!</p>
+          <form>
+            <div class="mb-3">
+              <label for="nome" class="form-label">Nome</label>
+              <input type="text" class="form-control" id="nome" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="mensagem" class="form-label">Mensagem</label>
+              <textarea class="form-control" id="mensagem" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d230.73589821859554!2d-48.126542528984665!3d-22.286535189344225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c77914f3855c07%3A0xed7616e1fbc18096!2sFLORICULTURA%20PARAISO%20DAS%20FLORES!5e0!3m2!1spt-BR!2sbr!4v1754412307810!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <div class="row">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5>Planta&Vida</h5>
+          <p>Leve a natureza para sua casa.</p>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5>Horário</h5>
+          <p>Seg-Sex: 9h-18h<br>Sáb: 9h-13h</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Redes Sociais</h5>
+          <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white me-2"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <hr class="mt-4 mb-4">
+      <p class="mb-0">© 2023 Planta&Vida. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Carrinho JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+      
+      // Atualizar o badge do carrinho
+      function atualizarBadge() {
+        const totalItens = carrinho.reduce((total, item) => total + item.quantidade, 0);
+        document.getElementById('carrinhoBadge').textContent = totalItens;
+      }
+      
+      // Atualizar o modal do carrinho
+      function atualizarCarrinho() {
+        const tabelaItens = document.getElementById('carrinhoItens');
+        tabelaItens.innerHTML = '';
+        
+        if (carrinho.length === 0) {
+          tabelaItens.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center py-4">
+                <i class="fas fa-shopping-cart fa-2x mb-3"></i>
+                <p class="mb-0">Seu carrinho está vazio</p>
+              </td>
+            </tr>`;
+          document.getElementById('carrinhoTotal').textContent = 'R$ 0,00';
+          return;
+        }
+        
+        const totalItens = carrinho.reduce((total, item) => total + item.quantidade, 0);
+        let totalCarrinho = 0;
+        
+        carrinho.forEach((item, index) => {
+          const totalItem = item.preco * item.quantidade;
+          totalCarrinho += totalItem;
+          
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.nome}</td>
+            <td class="text-nowrap">R$ ${item.preco.toFixed(2).replace('.', ',')}</td>
+            <td>
+              <div class="input-group" style="width: 120px;">
+                <button class="btn btn-outline-secondary minus-btn" data-index="${index}" type="button">-</button>
+                <input type="number" class="form-control text-center quantity" value="${item.quantidade}" min="1" data-index="${index}">
+                <button class="btn btn-outline-secondary plus-btn" data-index="${index}" type="button">+</button>
+              </div>
+            </td>
+            <td class="text-nowrap">R$ ${totalItem.toFixed(2).replace('.', ',')}</td>
+            <td><button class="btn btn-danger btn-sm remove-btn" data-index="${index}" title="Remover"><i class="fas fa-trash"></i></button></td>
+          `;
+          tabelaItens.appendChild(tr);
+        });
+        
+        // Update summary
+        document.getElementById('carrinhoQuantidade').textContent = 
+          `${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`;
+        document.getElementById('carrinhoValorTotal').textContent = 
+          `Total: R$ ${totalCarrinho.toFixed(2).replace('.', ',')}`;
+        document.getElementById('carrinhoTotal').textContent = 
+          `R$ ${totalCarrinho.toFixed(2).replace('.', ',')}`;
+        
+        // Adicionar event listeners aos novos botões
+        document.querySelectorAll('.minus-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            if (carrinho[index].quantidade > 1) {
+              carrinho[index].quantidade--;
+              localStorage.setItem('carrinho', JSON.stringify(carrinho));
+              atualizarCarrinho();
+              atualizarBadge();
+            }
+          });
+        });
+        
+        document.querySelectorAll('.plus-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            carrinho[index].quantidade++;
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            atualizarBadge();
+          });
+        });
+        
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            atualizarBadge();
+          });
+        });
+      }
+      
+      // Adicionar produto ao carrinho
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const id = this.getAttribute('data-id');
+          const nome = this.getAttribute('data-name');
+          const preco = parseFloat(this.getAttribute('data-price').replace(',', '.'));
+          
+          // Verificar se o produto já está no carrinho
+          const itemExistente = carrinho.find(item => item.id === id);
+          
+          if (itemExistente) {
+            itemExistente.quantidade++;
+          } else {
+            carrinho.push({
+              id,
+              nome,
+              preco,
+              quantidade: 1
+            });
+          }
+          
+          localStorage.setItem('carrinho', JSON.stringify(carrinho));
+          atualizarBadge();
+          
+          // Feedback visual e atualização
+          this.innerHTML = '<i class="fas fa-check"></i> Adicionado';
+          this.classList.remove('btn-primary');
+          this.classList.add('btn-success');
+          
+          setTimeout(() => {
+            this.innerHTML = '<i class="fas fa-cart-plus"></i> Adicionar';
+            this.classList.remove('btn-success');
+            this.classList.add('btn-primary');
+          }, 2000);
+          
+          // Atualiza o modal imediatamente
+          atualizarCarrinho();
+        });
+      });
+      
+      // Finalizar compra
+      document.getElementById('finalizarCompra').addEventListener('click', function() {
+        if (carrinho.length === 0) {
+          alert('Seu carrinho está vazio!');
+          return;
+        }
+        
+        alert('Compra finalizada com sucesso! Obrigado por sua compra.');
+        carrinho = [];
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+        atualizarCarrinho();
+        atualizarBadge();
+        
+        // Fechar o modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('carrinhoModal'));
+        modal.hide();
+      });
+      
+      // Handle manual quantity input changes
+      document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('quantity')) {
+          const index = parseInt(e.target.getAttribute('data-index'));
+          const newQty = parseInt(e.target.value);
+          if (newQty >= 1) {
+            carrinho[index].quantidade = newQty;
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinho();
+            atualizarBadge();
+          }
+        }
+      });
+
+      // Inicializar
+      function initCarrinho() {
+        atualizarBadge();
+        atualizarCarrinho();
+      }
+      
+      initCarrinho();
+    });
+        // Função para aplicar o modo escuro
+    function applyDarkMode(isDarkMode) {
+      const body = document.body;
+      const navbar = document.querySelector('.navbar');
+      const cards = document.querySelectorAll('.card');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const modalContent = document.querySelector('.modal-content');
+      const table = document.querySelector('.table');
+      const alertInfo = document.querySelector('.alert-info');
+      const footer = document.querySelector('footer');
+      const navbarBrand = document.querySelector('.navbar-brand');
+
+      if (isDarkMode) {
+        body.classList.add('dark-mode');
+        navbar.classList.add('dark-mode');
+        navbarBrand.classList.add('dark-mode');
+        navLinks.forEach(link => link.classList.add('dark-mode'));
+        cards.forEach(card => card.classList.add('dark-mode'));
+        if (modalContent) modalContent.classList.add('dark-mode');
+        if (table) table.classList.add('dark-mode');
+        if (alertInfo) alertInfo.classList.add('dark-mode');
+        if (footer) footer.classList.add('dark-mode');
+      } else {
+        body.classList.remove('dark-mode');
+        navbar.classList.remove('dark-mode');
+        navbarBrand.classList.remove('dark-mode');
+        navLinks.forEach(link => link.classList.remove('dark-mode'));
+        cards.forEach(card => card.classList.remove('dark-mode'));
+        if (modalContent) modalContent.classList.remove('dark-mode');
+        if (table) table.classList.remove('dark-mode');
+        if (alertInfo) alertInfo.classList.remove('dark-mode');
+        if (footer) footer.classList.remove('dark-mode');
+      }
+    }
+
+    // Lidar com a alternância do modo escuro
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    if (darkModeToggle) {
+      // Carregar preferência do usuário
+      const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+      darkModeToggle.checked = savedDarkMode;
+      applyDarkMode(savedDarkMode);
+
+      darkModeToggle.addEventListener('change', function() {
+        const isDarkMode = this.checked;
+        applyDarkMode(isDarkMode);
+        localStorage.setItem('darkMode', isDarkMode);
+      });
+    }
+    
+  </script>
+</body>
+</html>
